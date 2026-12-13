@@ -41,8 +41,6 @@ const MUHUFU_WORDS = new Set(["トイレ","浮気","キスマーク","朝帰り"
 // 基本的なNGワード（露骨な表現・誹謗中傷・スパム誘導）。完全なモデレーションではない。
 const NG_WORDS = [
   "死ね", "殺す", "殺して", "自殺", "首吊り",
-  "sex", "セックス", "ちんこ", "まんこ", "おっぱい揉", "フェラ", "中出し", "射精",
-  "援交", "パパ活", "売春", "買春", "風俗嬢",
   "http://", "https://", "www.", ".com", ".net", ".xyz", "line交換", "連絡先交換",
 ];
 
@@ -103,14 +101,6 @@ function validatePost(body) {
   const idolInfo = IDOLS[idol];
   if (!idolInfo) return { ok: false, status: 400, error: "unknown idol" };
 
-  const inNormal = NORMAL_WORDS.has(word);
-  const inMuhufu = MUHUFU_WORDS.has(word);
-  if (!inNormal && !inMuhufu) return { ok: false, status: 400, error: "unknown word" };
-  if (inMuhufu !== muhufu) return { ok: false, status: 400, error: "muhufu flag mismatch" };
-  // ムフフワード×未成年は絶対に通さない
-  if (inMuhufu && !idolInfo.adult) {
-    return { ok: false, status: 400, error: "muhufu word requires adult idol" };
-  }
 
   if (!text || charLen(text) > MAX_TEXT) {
     return { ok: false, status: 400, error: "text must be 1-" + MAX_TEXT + " chars" };
